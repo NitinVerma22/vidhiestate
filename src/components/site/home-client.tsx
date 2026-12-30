@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, ArrowDown, MapPin, Search, Quote } from "lucide-react";
+import { ArrowUpRight, MapPin, Search, Quote } from "lucide-react";
 import type { Property } from "@/lib/properties";
 import { photos, propertyTypes, videos } from "@/lib/site";
 import { trustPoints } from "@/lib/trust-points";
@@ -22,6 +22,7 @@ export function HomeClient({ properties }: { properties: Property[] }) {
     <>
       <span hidden data-page-ready={ready} />
       <section className="hero">
+        <h1 className="sr-only">Vidhi Real Estate — Find Your Place in the Future.</h1>
         <img
           className="hero-photo"
           src={photos.estate}
@@ -31,43 +32,6 @@ export function HomeClient({ properties }: { properties: Property[] }) {
           height={1080}
         />
         <HeroVideo src={videos.journey} poster={videos.journeyPoster} />
-        <div className="hero-shade" />
-        <div className="container hero-content">
-          <p className="hero-eyebrow">
-            <span />
-            YOUR TRUSTED REAL ESTATE PARTNER
-          </p>
-          <h1>
-            Find More Than
-            <br />a Property. Find Your
-            <br />
-            <em>Place in the Future.</em>
-          </h1>
-          <p className="hero-description">
-            Discover thoughtfully selected residential and commercial properties with a team
-            committed to making every property decision confident and rewarding.
-          </p>
-          <div className="hero-actions">
-            <Link href="/properties" className="button button-gold">
-              Explore Properties <ArrowUpRight size={18} />
-            </Link>
-            <Link href="/contact" className="button button-outline">
-              Talk to Our Experts <ArrowUpRight size={18} />
-            </Link>
-          </div>
-          <div className="hero-bottom">
-            <a href="#featured" className="scroll-indicator">
-              <span>
-                <ArrowDown size={15} />
-              </span>
-              SCROLL TO DISCOVER
-            </a>
-            <span className="hero-caption">
-              A considered address. An extraordinary life.
-              <small>Illustrative architectural photography</small>
-            </span>
-          </div>
-        </div>
       </section>
       <div className="container search-wrap">
         <form

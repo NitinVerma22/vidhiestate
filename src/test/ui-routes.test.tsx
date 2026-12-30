@@ -44,11 +44,11 @@ describe("UI Pages & Routes", () => {
     expect(screen.getByText(/© 2026 Vidhi Real Estate/i)).toBeInTheDocument();
   });
 
-  it("renders the Home page with featured listings, video, and search form", () => {
+  it("renders the Home page with hero video, featured listings, and search form without duplicate hero overlay text", () => {
     mockPathname = "/";
     const properties = getAllProperties();
-    render(<HomeClient properties={properties} />);
-    expect(screen.getByText(/Place in the Future\./i)).toBeInTheDocument();
+    const { container } = render(<HomeClient properties={properties} />);
+    expect(container.querySelector(".hero-content")).toBeNull();
     expect(screen.getByTestId("hero-video")).toBeInTheDocument();
     expect(screen.getByText("The Palm Residence")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Search Properties/i })).toBeInTheDocument();

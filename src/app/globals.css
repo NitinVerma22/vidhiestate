@@ -1538,6 +1538,21 @@ img {
   }
 }
 @media (max-width: 800px) {
+  .hero {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    background: var(--primary);
+  }
+  .hero-photo,
+  .hero-video {
+    object-position: center;
+  }
+  .search-wrap {
+    margin-top: 24px;
+  }
+  .home-search {
+    border: 1px solid var(--border);
+  }
   .desktop-nav {
     gap: 15px;
     font-size: 10px;
@@ -1681,10 +1696,28 @@ img {
     letter-spacing: 2.4px;
   }
   .hero {
-    min-height: 650px;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    background: var(--primary);
   }
-  .hero-photo {
-    object-position: 62% center;
+  .hero-photo,
+  .hero-video {
+    object-position: center;
+  }
+  .hero-video-controls {
+    top: 12px;
+    right: 12px;
+    gap: 0;
+  }
+  .hero-video-controls button {
+    padding: 7px 11px;
+    font-size: 9px;
+    gap: 6px;
+    background: color-mix(in oklch, var(--primary), transparent 12%);
+    backdrop-filter: blur(6px);
+  }
+  .hero-video-controls small {
+    display: none;
   }
   .hero-shade {
     background: linear-gradient(90deg, oklch(0.13 0.016 145 / 0.78), oklch(0.15 0.013 145 / 0.35));
@@ -1724,11 +1757,11 @@ img {
     display: none;
   }
   .search-wrap {
-    margin-top: -35px;
+    margin-top: 18px;
   }
   .home-search {
-    gap: 20px 14px;
-    padding: 23px 19px;
+    gap: 16px 14px;
+    padding: 20px 18px;
   }
   .home-search .search-location {
     grid-column: 1/-1;

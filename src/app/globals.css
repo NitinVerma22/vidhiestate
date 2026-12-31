@@ -225,6 +225,15 @@ img {
   position: fixed;
   inset: 0 0 auto;
   z-index: 30;
+  border-bottom: 1px solid transparent;
+  transition:
+    box-shadow 0.3s var(--motion-ease),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+html[data-scrolled="true"] .site-header {
+  border-bottom-color: var(--border);
+  box-shadow: 0 8px 28px oklch(0.273 0.007 140 / 0.08);
 }
 .header-inner {
   display: flex;
@@ -277,7 +286,6 @@ img {
 }
 .desktop-nav a.active {
   color: var(--primary);
-  border-color: var(--gold);
 }
 .header-cta {
   padding: 12px 20px;
@@ -2121,7 +2129,11 @@ img {
   50% { transform: translateY(5px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-photo { animation: photograph-enter 2.4s var(--motion-ease) both; }
+  .hero-photo {
+    animation: photograph-enter 2.4s var(--motion-ease) both;
+    translate: 0 var(--hero-parallax, 0px);
+    will-change: transform, translate;
+  }
   .hero-eyebrow,
   .hero h1,
   .hero-description,
@@ -2141,27 +2153,277 @@ img {
   .page-intro .container > :nth-child(2) { animation-delay: 80ms; }
   .page-intro .container > :nth-child(3) { animation-delay: 160ms; }
   .page-intro .container > :nth-child(4) { animation-delay: 240ms; }
-  .scroll-indicator svg { animation: discover-enter 1.2s ease-in-out 1s 3; }
+  .scroll-indicator svg { animation: discover-enter 1.8s ease-in-out 1s infinite; }
   [data-motion] {
-    transition: opacity 800ms var(--motion-ease) var(--reveal-delay, 0ms),
-      translate 800ms var(--motion-ease) var(--reveal-delay, 0ms),
-      box-shadow 300ms ease;
+    transition:
+      opacity 750ms var(--motion-ease) var(--reveal-delay, 0ms),
+      translate 750ms var(--motion-ease) var(--reveal-delay, 0ms),
+      scale 750ms var(--motion-ease) var(--reveal-delay, 0ms),
+      transform 320ms var(--motion-ease),
+      box-shadow 320ms var(--motion-ease),
+      border-color 300ms ease,
+      background-color 300ms ease;
   }
-  [data-motion="pending"] { opacity: 0; translate: 0 28px; }
-  [data-motion="visible"] { opacity: 1; translate: 0 0; }
+  [data-motion="pending"] {
+    opacity: 0;
+    translate: 0 32px;
+    scale: 0.985;
+  }
+  [data-motion="visible"] {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  [data-motion="visible"]:hover {
+    transition-delay: 0ms;
+  }
 }
-.text-link { transition: gap 250ms var(--motion-ease); }
+.text-link {
+  transition:
+    gap 280ms var(--motion-ease),
+    color 240ms ease,
+    border-color 240ms ease;
+}
+.text-link svg {
+  transition: transform 280ms var(--motion-ease);
+}
+.button {
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.28s var(--motion-ease),
+    transform 0.28s var(--motion-ease);
+}
 .button svg, .image-arrow, .category-card svg {
+  transition:
+    transform 300ms var(--motion-ease),
+    background-color 280ms ease,
+    color 280ms ease;
+}
+.brand-mark > span {
+  transition: transform 320ms var(--motion-ease);
+}
+.desktop-nav a {
+  position: relative;
+  transition: color 240ms ease;
+}
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
   transition: transform 300ms var(--motion-ease);
 }
+.desktop-nav a.active::after {
+  transform: scaleX(1);
+}
+.guidance-image,
+.about-preview-image,
+.detail-gallery {
+  overflow: hidden;
+}
+.guidance-image > img,
+.about-preview-image > img,
+.plan-preview-image img,
+.plan-figure img,
+.gallery-main {
+  transition: transform 650ms var(--motion-ease);
+}
+.about-story > img,
+.service-row > img {
+  transition:
+    transform 400ms var(--motion-ease),
+    box-shadow 400ms var(--motion-ease);
+}
+.property-card,
+.category-card,
+.fact-strip > div,
+.amenity-grid > div,
+.trust-grid > div,
+.testimonial-grid article,
+.values-grid > div,
+.approach-step,
+.plan-preview-image,
+.plan-figure a,
+.plan-figure a span,
+.gallery-thumbs button,
+.contact-detail,
+.contact-note,
+.map-placeholder {
+  transition:
+    transform 320ms var(--motion-ease),
+    box-shadow 320ms var(--motion-ease),
+    border-color 300ms ease,
+    background-color 300ms ease,
+    padding 300ms var(--motion-ease),
+    opacity 260ms ease;
+}
+.fact-strip > div {
+  position: relative;
+}
+.fact-strip > div::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--motion-ease);
+}
+.fact-strip strong,
+.amenity-grid svg,
+.trust-grid svg,
+.testimonial-grid article > svg,
+.category-card > div,
+.property-body h3,
+.footer-grid > div:not(:first-child) > a,
+.social-placeholders svg {
+  transition:
+    transform 300ms var(--motion-ease),
+    color 240ms ease;
+}
 @media (hover: hover) {
-  .button:hover svg, .category-card:hover svg { transform: translate(3px, -3px); }
-  .property-card:hover .image-arrow { transform: translate(2px, -2px); }
+  .brand:hover .brand-mark > span {
+    transform: translate(1px, -2px) scale(1.06);
+  }
+  .desktop-nav a:hover {
+    color: var(--primary);
+  }
+  .desktop-nav a:hover::after {
+    transform: scaleX(1);
+  }
+  .button:hover {
+    box-shadow: 0 10px 24px oklch(0.273 0.007 140 / 0.14);
+  }
+  .button-gold:hover {
+    background: color-mix(in oklch, var(--gold), white 12%);
+    border-color: color-mix(in oklch, var(--gold), white 12%);
+  }
+  .button-light:hover {
+    background: var(--card);
+    border-color: var(--card);
+  }
+  .button-outline:hover {
+    background: color-mix(in oklch, var(--primary-foreground), transparent 88%);
+    border-color: var(--gold);
+  }
+  .button:hover svg, .category-card:hover svg {
+    transform: translate(3px, -3px);
+  }
+  .text-link:hover svg {
+    transform: translateX(3px);
+  }
+  .property-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in oklch, var(--gold), var(--border) 35%);
+    box-shadow: 0 16px 38px oklch(0.273 0.007 140 / 0.1);
+  }
+  .property-card:hover .property-image > img {
+    transform: scale(1.06);
+  }
+  .property-card:hover .image-arrow {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    transform: translate(2px, -2px);
+  }
+  .property-card:hover .property-body h3 {
+    color: var(--primary);
+  }
+  .fact-strip > div:hover {
+    background: var(--secondary);
+  }
+  .fact-strip > div:hover::before {
+    transform: scaleX(1);
+  }
+  .fact-strip > div:hover strong {
+    transform: translateY(-2px);
+  }
+  .amenity-grid > div:hover {
+    background: color-mix(in oklch, var(--secondary), var(--card) 45%);
+  }
+  .amenity-grid > div:hover svg {
+    transform: translateY(-3px) scale(1.08);
+  }
+  .trust-grid > div:hover svg {
+    transform: translateY(-3px) scale(1.06);
+  }
+  .category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px oklch(0.273 0.007 140 / 0.14);
+  }
+  .category-card:hover > img {
+    transform: scale(1.07);
+  }
+  .category-card:hover > div {
+    transform: translateY(-4px);
+  }
+  .guidance-image:hover > img,
+  .about-preview-image:hover > img,
+  .plan-preview-image:hover img,
+  .plan-figure a:hover img,
+  .detail-gallery:hover .gallery-main {
+    transform: scale(1.03);
+  }
+  .plan-preview-image:hover,
+  .plan-figure a:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow);
+  }
+  .plan-figure a:hover span {
+    background: var(--gold);
+    color: var(--foreground);
+  }
+  .gallery-thumbs button:hover {
+    border-color: color-mix(in oklch, var(--gold), transparent 30%);
+    transform: scale(1.02);
+  }
+  .about-story > img:hover,
+  .service-row > img:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px oklch(0.273 0.007 140 / 0.12);
+  }
+  .testimonial-grid article:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklch, var(--gold), var(--border) 35%);
+    box-shadow: var(--shadow);
+  }
+  .testimonial-grid article:hover > svg {
+    transform: scale(1.08);
+  }
+  .values-grid > div:hover {
+    transform: translateY(-3px);
+  }
+  .approach-step:hover {
+    background: var(--secondary);
+    padding-left: 12px;
+    border-bottom-color: var(--gold);
+  }
+  .contact-note:hover,
+  .map-placeholder:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
+  }
+  .footer-grid > div:not(:first-child) > a:hover {
+    color: var(--primary);
+    transform: translateX(3px);
+  }
+  .social-placeholders svg:hover {
+    color: var(--primary);
+    transform: translateY(-2px);
+  }
 }
 .button:active { transform: translateY(0); }
 .mobile-nav { animation: editorial-enter 250ms var(--motion-ease) both; }
 @media (prefers-reduced-motion: reduce) {
-  [data-motion="pending"] { opacity: 1; translate: none; }
+  [data-motion="pending"] { opacity: 1; translate: none; scale: 1; }
   html {
     scroll-behavior: auto;
   }

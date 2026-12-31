@@ -17,17 +17,24 @@ const revealTargets = [
   ".vision-grid > div",
   ".values-grid > div",
   ".approach-step",
-  ".service-row > *",
+  ".service-row",
   ".contact-section > *",
+  ".contact-detail",
+  ".contact-note",
   ".contact-map",
   ".detail-section",
   ".detail-gallery",
   ".overview-specs",
+  ".enquiry-card",
+  ".listing-filters",
+  ".results-bar",
+  ".empty-results",
   ".footer-grid > div",
   ".amenity-grid > div",
   ".fact-strip > div",
   ".plan-figure",
   ".plan-side",
+  ".plan-points li",
   ".plan-table",
   ".plan-location > *",
   ".plan-preview-grid > *",
@@ -50,7 +57,7 @@ export function SiteMotion() {
           }
         }
       },
-      { threshold: 0.08 },
+      { threshold: 0.04, rootMargin: "0px 0px -30px 0px" },
     );
 
     function registerBlocks() {
@@ -61,34 +68,47 @@ export function SiteMotion() {
         registered.add(element);
         const siblings = element.parentElement?.children;
         const index = siblings ? Array.from(siblings).indexOf(element) : 0;
-        element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 75}ms`);
+        element.style.setProperty("--reveal-delay", `${Math.min(index % 4, 3) * 80}ms`);
         // Already-visible content stays readable during hydration and route changes.
         element.dataset["motion"] =
           preference.matches || element.getBoundingClientRect().top < window.innerHeight
             ? "visible"
             : "pending";
-        if (!preference.matches && element.dataset["motion"] === "pending")
+        if (!preference.matches && element.dataset["motion"] === "pending") {
           observer.observe(element);
+        }
       });
     }
 
     function updateProgress() {
       frame = 0;
+      const scrollY = window.scrollY;
       const height = document.documentElement.scrollHeight - window.innerHeight;
-      const amount = height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0;
+      const amount = height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0;
       progress.current?.style.setProperty("--scroll-progress", String(amount));
+      document.documentElement.dataset["scrolled"] = scrollY > 12 ? "true" : "false";
+      if (!preference.matches) {
+        const shift = Math.min(48, Math.max(0, scrollY * 0.08));
+        document.documentElement.style.setProperty("--hero-parallax", `${shift.toFixed(1)}px`);
+      } else {
+        document.documentElement.style.removeProperty("--hero-parallax");
+      }
     }
+
     function scheduleProgress() {
       if (!frame) frame = window.requestAnimationFrame(updateProgress);
     }
+
     function showAll() {
       if (preference.matches) {
         observer.disconnect();
         registered.forEach((element) => {
           element.dataset["motion"] = "visible";
         });
+        document.documentElement.style.removeProperty("--hero-parallax");
       }
     }
+
     function revealFocus(event: FocusEvent) {
       if (!(event.target instanceof HTMLElement)) return;
       const block = event.target.closest<HTMLElement>('[data-motion="pending"]');
@@ -97,6 +117,7 @@ export function SiteMotion() {
         observer.unobserve(block);
       }
     }
+
     registerBlocks();
     updateProgress();
     const changes = new MutationObserver(() => {
@@ -115,6 +136,7 @@ export function SiteMotion() {
     window.addEventListener("resize", scheduleProgress);
     document.addEventListener("focusin", revealFocus);
     preference.addEventListener("change", showAll);
+
     return () => {
       observer.disconnect();
       changes.disconnect();
@@ -124,6 +146,8 @@ export function SiteMotion() {
       window.removeEventListener("resize", scheduleProgress);
       document.removeEventListener("focusin", revealFocus);
       preference.removeEventListener("change", showAll);
+      delete document.documentElement.dataset["scrolled"];
+      document.documentElement.style.removeProperty("--hero-parallax");
       registered.forEach((element) => {
         delete element.dataset["motion"];
         element.style.removeProperty("--reveal-delay");

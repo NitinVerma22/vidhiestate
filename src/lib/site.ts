@@ -5,13 +5,13 @@ import layoutPlanPdf from "@/assets/documents/layout-plan.pdf.asset.json";
 const hasExternalAssetsOrigin = Boolean(process.env.NEXT_PUBLIC_ASSETS_BASE_URL?.trim());
 
 export const photos = {
-  land: "/images/india-walkway.jpg",
-  gate: "/images/india-gate.jpg",
-  park: "/images/india-walkway.jpg",
-  avenue: "/images/india-avenue.jpg",
-  streetlights: "/images/india-playarea.jpg",
-  playarea: "/images/india-park.jpg",
-  walkway: "/images/india-walkway.jpg",
+  land: "/images/07_land.jpg",
+  gate: "/images/01_gate.jpg",
+  park: "/images/02_park.jpg",
+  avenue: "/images/03_avenue.jpg",
+  streetlights: "/images/05_streetlights.jpg",
+  playarea: "/images/04_playarea.jpg",
+  walkway: "/images/06_walkway.jpg",
   layoutPlan: hasExternalAssetsOrigin ? layoutPlan.url : "/images/vidhi-world-layout-plan.svg",
 };
 

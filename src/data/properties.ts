@@ -16,7 +16,7 @@ export const properties: Property[] = [
     image: "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
     gallery: [
       "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
-      "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
+      "/__l5e/assets-v1/b6cc7c1f-4478-404c-8932-bb5602523ff6/vidhi-playarea.jpg",
       "/__l5e/assets-v1/81653ded-1017-48c1-8303-eb036ee6b383/vidhi-avenue.jpg",
       "/__l5e/assets-v1/6bc61b06-ed37-40d4-b912-8860031d12ac/vidhi-entrance.jpg",
     ],
@@ -85,7 +85,7 @@ export const properties: Property[] = [
     gallery: [
       "/__l5e/assets-v1/81653ded-1017-48c1-8303-eb036ee6b383/vidhi-avenue.jpg",
       "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
-      "/__l5e/assets-v1/81653ded-1017-48c1-8303-eb036ee6b383/vidhi-avenue.jpg",
+      "/__l5e/assets-v1/34d20ebc-b87e-4d64-a4f9-9f2a067998ce/vidhi-land.jpg",
       "/__l5e/assets-v1/6bc61b06-ed37-40d4-b912-8860031d12ac/vidhi-entrance.jpg",
     ],
     description:
@@ -120,7 +120,7 @@ export const properties: Property[] = [
       "/__l5e/assets-v1/6bc61b06-ed37-40d4-b912-8860031d12ac/vidhi-entrance.jpg",
       "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
       "/__l5e/assets-v1/81653ded-1017-48c1-8303-eb036ee6b383/vidhi-avenue.jpg",
-      "/__l5e/assets-v1/6bc61b06-ed37-40d4-b912-8860031d12ac/vidhi-entrance.jpg",
+      "/__l5e/assets-v1/d14c4e90-e9a7-4143-b5df-48ab34b8378e/vidhi-walkway.jpg",
     ],
     description:
       "As per the Vidhi World layout plan, plot A-19 to A-29, A-32 to A-42 and A-45 to A-55 in Block A measures 7.5 × 15.0 m — 112.5 sq m, about 1,211 sq. ft. There are 33 plots of this size in the layout. The rate shown is indicative; current availability and the final rate are confirmed on enquiry. Photographs are illustrative.",
@@ -220,7 +220,7 @@ export const properties: Property[] = [
     image: "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
     gallery: [
       "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
-      "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
+      "/__l5e/assets-v1/b6cc7c1f-4478-404c-8932-bb5602523ff6/vidhi-playarea.jpg",
       "/__l5e/assets-v1/81653ded-1017-48c1-8303-eb036ee6b383/vidhi-avenue.jpg",
       "/__l5e/assets-v1/6bc61b06-ed37-40d4-b912-8860031d12ac/vidhi-entrance.jpg",
     ],
@@ -289,7 +289,7 @@ export const properties: Property[] = [
     gallery: [
       "/__l5e/assets-v1/81653ded-1017-48c1-8303-eb036ee6b383/vidhi-avenue.jpg",
       "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
-      "/__l5e/assets-v1/81653ded-1017-48c1-8303-eb036ee6b383/vidhi-avenue.jpg",
+      "/__l5e/assets-v1/34d20ebc-b87e-4d64-a4f9-9f2a067998ce/vidhi-land.jpg",
       "/__l5e/assets-v1/6bc61b06-ed37-40d4-b912-8860031d12ac/vidhi-entrance.jpg",
     ],
     description:
@@ -426,7 +426,7 @@ export const properties: Property[] = [
       "/__l5e/assets-v1/6bc61b06-ed37-40d4-b912-8860031d12ac/vidhi-entrance.jpg",
       "/__l5e/assets-v1/50117106-ec2a-445d-bb2b-6b46a71da898/vidhi-park.jpg",
       "/__l5e/assets-v1/81653ded-1017-48c1-8303-eb036ee6b383/vidhi-avenue.jpg",
-      "/__l5e/assets-v1/6bc61b06-ed37-40d4-b912-8860031d12ac/vidhi-entrance.jpg",
+      "/__l5e/assets-v1/d14c4e90-e9a7-4143-b5df-48ab34b8378e/vidhi-walkway.jpg",
     ],
     description:
       "As per the Vidhi World layout plan, plot CP-2 in Commercial measures 24.0 × 29.0 m — 696.0 sq m, about 7,492 sq. ft. It is the only plot of this size in the layout. The rate shown is indicative; current availability and the final rate are confirmed on enquiry. Photographs are illustrative.",

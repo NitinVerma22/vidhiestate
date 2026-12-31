@@ -20,7 +20,7 @@ export default function AboutPage() {
       <section className="section container about-story">
         <img
           src={photos.park}
-          alt="Landscaped green space in Bengaluru — illustrative photograph"
+          alt="Landscaped park and walking pathway in a gated community — illustrative render"
           fetchPriority="high"
         />
         <div>

@@ -29,7 +29,7 @@ export default function HomePage() {
         <img
           className="hero-photo"
           src={photos.gate}
-          alt="A tree-lined Indian residential community entrance — illustrative photograph"
+          alt="Vidhi Real Estate gated community entrance — illustrative render"
           fetchPriority="high"
           width={1920}
           height={1280}
@@ -101,7 +101,7 @@ export default function HomePage() {
           <div className="guidance-image">
             <img
               src={photos.park}
-              alt="Landscaped green space in Bengaluru — illustrative photograph"
+              alt="Landscaped park and walking pathway in a gated community — illustrative render"
               loading="lazy"
             />
             <div className="image-label">
@@ -245,7 +245,7 @@ export default function HomePage() {
           <img
             src={photos.avenue}
             loading="lazy"
-            alt="A neighbourhood road in Bengaluru — illustrative photograph"
+            alt="Tree-lined internal avenue road with residential plots — illustrative render"
           />
           <span>WIDE ROADS. GREEN SURROUNDINGS.</span>
         </div>

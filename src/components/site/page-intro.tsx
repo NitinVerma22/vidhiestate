@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useHydrated } from "@/hooks/use-hydrated";
+import { useEffect, useState } from "react";
 
 export function PageIntro({
   eyebrow,
@@ -12,7 +12,9 @@ export function PageIntro({
   title: string;
   description: string;
 }) {
-  const ready = useHydrated();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+
   return (
     <section className="page-intro" data-page-ready={ready}>
       <div className="container">

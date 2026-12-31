@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
-import { enquirySchema } from "@/lib/enquiries";
+import { enquirySchema, submitFrontendEnquiry } from "@/lib/enquiries";
 import { business, categories } from "@/lib/site";
-import { useHydrated } from "@/hooks/use-hydrated";
 import { SelectField } from "./select-field";
 
 export function EnquiryForm({
@@ -16,24 +15,25 @@ export function EnquiryForm({
   interest?: string;
   compact?: boolean;
 }) {
-  const ready = useHydrated();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [interest, setInterest] = useState(initialInterest);
   const [error, setError] = useState("");
   const [isPending, setIsPending] = useState(false);
-  const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState("");
 
   return (
     <div className={`enquiry-form ${compact ? "compact" : ""}`}>
-      {submittedMessage ? (
+      {successMessage ? (
         <div role="status" className="form-success">
           <CheckCircle2 size={35} />
           <h3>Let’s begin your next chapter.</h3>
-          <p>{submittedMessage}</p>
+          <p>{successMessage}</p>
           <button
             type="button"
             className="text-link"
             onClick={() => {
-              setSubmittedMessage(null);
+              setSuccessMessage("");
               setError("");
             }}
           >
@@ -60,29 +60,14 @@ export function EnquiryForm({
               setError(parsed.error.issues[0]?.message ?? "Please check your details.");
               return;
             }
-
             setIsPending(true);
             try {
-              const { trap, ...submission } = parsed.data;
-              if (!trap && typeof window !== "undefined") {
-                const record = {
-                  id: crypto.randomUUID(),
-                  ...submission,
-                  property_slug: submission.property_slug ?? null,
-                  created_at: new Date().toISOString(),
-                };
-                try {
-                  const existing = window.sessionStorage.getItem("vidhi_enquiries");
-                  const list = existing ? (JSON.parse(existing) as unknown[]) : [];
-                  window.sessionStorage.setItem(
-                    "vidhi_enquiries",
-                    JSON.stringify([...list, record]),
-                  );
-                } catch {
-                  // Storage is optional for frontend-only enquiry confirmation.
-                }
+              const result = await submitFrontendEnquiry(parsed.data);
+              if (result.ok) {
+                setSuccessMessage(result.message);
+              } else {
+                setError(result.message);
               }
-              setSubmittedMessage("Thank you. Your enquiry has been received.");
             } catch {
               setError("Your enquiry could not be saved. Please try again.");
             } finally {
@@ -148,7 +133,7 @@ export function EnquiryForm({
                 minLength={10}
                 maxLength={2000}
                 rows={compact ? 3 : 5}
-                placeholder="Tell us a little about your property goals…"
+                placeholder="Tell us the plot size you are looking for…"
               />
             </label>
             <label className="trap" aria-hidden="true">
@@ -171,7 +156,7 @@ export function EnquiryForm({
       {business.whatsapp ? (
         <a
           className="whatsapp-link"
-          href={`https://wa.me/${business.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`I am interested in ${propertySlug ?? "properties with Vidhi Real Estate"}.`)}`}
+          href={`https://wa.me/${business.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`I am interested in ${propertySlug ?? "plots in Vidhi World"}.`)}`}
           target="_blank"
           rel="noreferrer"
         >

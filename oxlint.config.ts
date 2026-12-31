@@ -1,0 +1,96 @@
+import type { OxlintConfig } from "oxlint";
+
+type Rules = NonNullable<OxlintConfig["rules"]>;
+
+const OFF_OR_RELAXED: Rules = {
+  "react/react-in-jsx-scope": "off",
+  "react/incompatible-library": "off",
+  "react/preserve-manual-memoization": "off",
+  "react/set-state-in-effect": "off",
+  "react/exhaustive-effect-dependencies": "off",
+  "react/memo-dependencies": "off",
+  "react/hooks": "off",
+  "react/no-unstable-nested-components": ["error", { allowAsProps: true }],
+  "typescript/consistent-return": "off",
+  "typescript/no-misused-promises": ["error", { checksVoidReturn: { attributes: false } }],
+  "typescript/switch-exhaustiveness-check": ["error", { considerDefaultExhaustiveForUnions: true }],
+  "promise/always-return": ["error", { ignoreLastCallback: true }],
+  "no-unused-vars": ["error", { ignoreRestSiblings: true }],
+  "no-shadow": "off",
+  "no-underscore-dangle": "off",
+  "import/no-unassigned-import": "off",
+  "import/no-named-as-default": "off",
+  "jsx-a11y/label-has-associated-control": [
+    "error",
+    {
+      controlComponents: [
+        "Input",
+        "Textarea",
+        "Checkbox",
+        "Switch",
+        "Select",
+        "Slider",
+        "RadioGroupItem",
+      ],
+    },
+  ],
+  "jsx-a11y/no-autofocus": "off",
+  "jsx-a11y/prefer-tag-over-role": "off",
+  "jsx-a11y/control-has-associated-label": "off",
+  "jsx-a11y/media-has-caption": "off",
+  "no-unneeded-ternary": "off",
+  "no-useless-concat": "off",
+  "typescript/no-unnecessary-boolean-literal-compare": "off",
+  "typescript/no-unnecessary-template-expression": "off",
+  "typescript/no-unnecessary-type-arguments": "off",
+};
+
+const ALSO_ON: Rules = {
+  "no-array-constructor": "error",
+  "no-case-declarations": "error",
+  "no-empty": "error",
+  "no-fallthrough": "error",
+  "no-prototype-builtins": "error",
+  "no-regex-spaces": "error",
+  "no-var": "error",
+  "prefer-const": "error",
+  "prefer-rest-params": "error",
+  "prefer-spread": "error",
+  "react/rules-of-hooks": "error",
+  "typescript/ban-ts-comment": "error",
+  "typescript/no-empty-object-type": "error",
+  "typescript/no-explicit-any": "error",
+  "typescript/no-namespace": "error",
+  "typescript/no-require-imports": "error",
+  "typescript/no-unsafe-function-type": "error",
+};
+
+const OFF_FOR_SHADCN_UI = [
+  "jsx-a11y/anchor-has-content",
+  "jsx-a11y/click-events-have-key-events",
+  "jsx-a11y/heading-has-content",
+  "jsx-a11y/no-noninteractive-element-interactions",
+  "max-lines",
+  "react/purity",
+  "typescript/no-unnecessary-type-assertion",
+  "typescript/no-unnecessary-type-conversion",
+  "typescript/no-unsafe-type-assertion",
+  "typescript/restrict-template-expressions",
+];
+
+function off(rules: ReadonlyArray<string>): Rules {
+  return Object.fromEntries(rules.map((rule) => [rule, "off"]));
+}
+
+export default {
+  options: { typeAware: true },
+  plugins: ["eslint", "typescript", "unicorn", "oxc", "import", "promise", "react", "jsx-a11y"],
+  categories: { correctness: "error", suspicious: "error" },
+  ignorePatterns: [".next/**", "out/**", "dist/**", "next-env.d.ts"],
+  rules: {
+    ...OFF_OR_RELAXED,
+    ...ALSO_ON,
+    "max-lines": ["error", { max: 600, skipBlankLines: true, skipComments: true }],
+  },
+  overrides: [{ files: ["src/components/ui/**"], rules: off(OFF_FOR_SHADCN_UI) }],
+} satisfies OxlintConfig;

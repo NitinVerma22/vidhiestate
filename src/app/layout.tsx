@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { Inter, Playfair_Display } from "next/font/google";
+import type { ReactNode } from "react";
 import { Header, Footer } from "@/components/site/layout";
 import { SiteMotion } from "@/components/site/motion";
 import "./globals.css";
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body>

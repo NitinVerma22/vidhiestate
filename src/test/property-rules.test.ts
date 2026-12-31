@@ -3,11 +3,11 @@ import {
   filterProperties,
   getAllProperties,
   getPropertyBySlug,
-  parseFiltersFromSearchParams,
-  propertySchema,
   price,
+  propertySchema,
 } from "@/lib/properties";
 import { enquirySchema } from "@/lib/enquiries";
+import { plotSchedule, sqft, sqm } from "@/lib/project";
 
 const base = {
   id: "sample",
@@ -30,7 +30,6 @@ const base = {
   is_sample: true,
   listed_at: "2026-12-28",
 };
-
 const a = propertySchema.parse(base);
 const b = propertySchema.parse({
   ...base,
@@ -44,7 +43,6 @@ const b = propertySchema.parse({
   bathrooms: null,
   listed_at: "2026-12-20",
 });
-
 const input = {
   name: "Test Buyer",
   phone: "9876543210",
@@ -53,27 +51,6 @@ const input = {
 };
 
 describe("Property discovery", () => {
-  it("loads all 8 sample listings and resolves slugs", () => {
-    const all = getAllProperties();
-    expect(all).toHaveLength(8);
-    expect(getPropertyBySlug("the-palm-residence")?.title).toBe("The Palm Residence");
-    expect(getPropertyBySlug("missing-slug")).toBeUndefined();
-  });
-
-  it("parses URL search params safely", () => {
-    const parsed = parseFiltersFromSearchParams(
-      new URLSearchParams("q=palm&category=Residential&min=5000000&max=20000000&beds=3&sort=low"),
-    );
-    expect(parsed).toEqual({
-      q: "palm",
-      category: "Residential",
-      min: 5000000,
-      max: 20000000,
-      beds: 3,
-      sort: "low",
-    });
-  });
-
   it("searches property names without case sensitivity", () =>
     expect(filterProperties([a, b], { q: "PALM" })).toEqual([a]));
   it("searches locations", () =>
@@ -109,6 +86,17 @@ describe("Property discovery", () => {
   });
 });
 
+describe("Static Vidhi World dataset", () => {
+  it("loads all 13 Vidhi World plots and resolves slugs", () => {
+    const all = getAllProperties();
+    expect(all).toHaveLength(13);
+    expect(all.filter((p) => p.featured)).toHaveLength(3);
+    expect(getPropertyBySlug("plot-112-sqm-block-a")?.property_type).toBe("Block A");
+    expect(getPropertyBySlug("commercial-plot-cp-1")?.category).toBe("Commercial Plots");
+    expect(getPropertyBySlug("missing-plot")).toBeUndefined();
+  });
+});
+
 describe("Enquiry validation", () => {
   it("accepts complete enquiries", () => expect(enquirySchema.safeParse(input).success).toBe(true));
   it("requires a full name", () =>
@@ -121,4 +109,21 @@ describe("Enquiry validation", () => {
     expect(enquirySchema.safeParse({ ...input, message: "Hi" }).success).toBe(false));
   it("limits oversized input", () =>
     expect(enquirySchema.safeParse({ ...input, message: "x".repeat(2001) }).success).toBe(false));
+});
+
+const count = (block: string) =>
+  (plotSchedule.find((b) => b.block === block)?.rows ?? []).reduce((n, r) => n + r.count, 0);
+
+describe("Vidhi World plot schedule", () => {
+  it("lists 62 plots in Block A and 36 in Block B", () => {
+    expect(count("Block A")).toBe(62);
+    expect(count("Block B")).toBe(36);
+  });
+  it("lists the two commercial plots", () => expect(count("Commercial")).toBe(2));
+  it("converts between square metres and square feet", () => {
+    expect(sqft(112.5)).toBe(1211);
+    expect(sqm(1211)).toBe(112.5);
+  });
+  it("prices a 112.5 sq m plot at the indicative ₹2,000 per sq. ft.", () =>
+    expect(price(sqft(112.5) * 2000)).toBe("₹24.22 Lakh"));
 });

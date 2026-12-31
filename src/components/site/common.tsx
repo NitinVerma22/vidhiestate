@@ -3,18 +3,22 @@ import {
   ArrowUpRight,
   ArrowRight,
   MapPin,
-  BedDouble,
-  Bath,
   MoveUpRight,
+  LandPlot,
   Maximize,
+  ShieldCheck,
+  Handshake,
+  HeartHandshake,
+  FileCheck2,
 } from "lucide-react";
 import type { Property } from "@/lib/properties";
 import { price } from "@/lib/properties";
+import { sqm } from "@/lib/project";
+import { listingPhoto } from "@/lib/site";
 
 export { SelectField } from "./select-field";
 export { PageIntro } from "./page-intro";
 export { PageError } from "./page-error";
-export { trustPoints } from "@/lib/trust-points";
 
 export function Brand() {
   return (
@@ -35,13 +39,13 @@ export function PropertyCard({ property: p }: { property: Property }) {
     <article className="property-card">
       <Link href={`/properties/${p.slug}`} className="property-image">
         <img
-          src={p.image}
-          alt={`${p.title} — illustrative architectural photograph`}
+          src={listingPhoto(p.image)}
+          alt={`${p.title} — illustrative Indian surroundings`}
           loading="lazy"
         />
         <div className="card-badges">
-          <span>{p.featured ? "FEATURED" : p.is_new ? "NEW" : "COLLECTION"}</span>
-          <span>SAMPLE</span>
+          <span>{p.featured ? "FEATURED" : p.is_new ? "NEW" : p.property_type.toUpperCase()}</span>
+          {p.is_sample && <span>SAMPLE</span>}
         </div>
         <span className="image-arrow">
           <ArrowUpRight size={20} />
@@ -60,21 +64,13 @@ export function PropertyCard({ property: p }: { property: Property }) {
           {p.location}
         </p>
         <div className="property-specs">
-          {p.bedrooms !== null && (
-            <span>
-              <BedDouble size={16} />
-              {p.bedrooms} Beds
-            </span>
-          )}
-          {p.bathrooms !== null && (
-            <span>
-              <Bath size={16} />
-              {p.bathrooms} Baths
-            </span>
-          )}
           <span>
             <Maximize size={14} />
             {p.area.toLocaleString("en-IN")} sq. ft.
+          </span>
+          <span>
+            <LandPlot size={15} />
+            {sqm(p.area).toLocaleString("en-IN")} sq m
           </span>
         </div>
       </div>
@@ -100,6 +96,29 @@ export function SectionHeading({
   );
 }
 
+export const trustPoints = [
+  {
+    icon: ShieldCheck,
+    title: "A Planned Layout",
+    text: "Every plot, road and green area is marked on the site plan.",
+  },
+  {
+    icon: Handshake,
+    title: "Transparent Transactions",
+    text: "Clear conversations. Informed decisions. No unnecessary surprises.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Personalized Consultation",
+    text: "Your aspirations at the centre of every recommendation.",
+  },
+  {
+    icon: FileCheck2,
+    title: "End-to-End Assistance",
+    text: "Guidance from your first enquiry to your next chapter.",
+  },
+];
+
 export function JourneyCTA() {
   return (
     <section className="journey">
@@ -107,14 +126,14 @@ export function JourneyCTA() {
         <div>
           <p className="eyebrow">A NEW CHAPTER AWAITS</p>
           <h2>
-            Your Next Property Journey
+            Your Own Plot
             <br />
-            Starts Here.
+            Starts With a Visit.
           </h2>
-          <p>Every great move starts with a conversation. Let’s make yours count.</p>
+          <p>See the layout, walk the roads and choose your plot. Let’s plan your site visit.</p>
         </div>
         <Link className="button button-light" href="/contact">
-          Let’s Talk About Your Property Goals <ArrowUpRight size={18} />
+          Book a Site Visit <ArrowUpRight size={18} />
         </Link>
       </div>
     </section>
@@ -125,7 +144,7 @@ export function TextLink({
   to,
   label,
 }: {
-  to: "/" | "/properties" | "/about" | "/contact" | "/services";
+  to: "/" | "/properties" | "/about" | "/contact" | "/services" | "/site-plan";
   label: string;
 }) {
   return (
@@ -152,7 +171,7 @@ export function NotFound() {
       <h2>This address doesn’t exist.</h2>
       <p>Let’s find a place that does.</p>
       <Link href="/properties" className="button">
-        Explore Properties <MoveUpRight size={18} />
+        Explore Plots <MoveUpRight size={18} />
       </Link>
     </section>
   );

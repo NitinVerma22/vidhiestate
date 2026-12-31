@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
-import { buildMetadata, services } from "@/lib/site";
+import { services, buildMetadata } from "@/lib/site";
 import { PageIntro, JourneyCTA } from "@/components/site/common";
 
 export const metadata = buildMetadata(
   "Our Services",
-  "Personalised property consultation, buying and selling assistance, investment and land guidance.",
+  "Residential and commercial plots in Vidhi World, site visits, plot selection, documentation guidance and investment consultation.",
 );
 
 export default function ServicesPage() {
@@ -14,14 +14,14 @@ export default function ServicesPage() {
       <PageIntro
         eyebrow="EXPERTISE WITH PURPOSE"
         title="The Right Guidance. Every Step of the Way."
-        description="From finding a home to envisioning your next investment, our services are centred on what matters to you."
+        description="From choosing a plot to understanding the paperwork, our services are centred on what matters to you."
       />
       <section className="container service-list">
         {services.map((s, i) => (
           <article key={s.title} className="service-row">
             <img
               src={s.image}
-              alt={`Illustrative architecture for ${s.title}`}
+              alt={`Illustrative photograph for ${s.title}`}
               loading={i === 0 ? "eager" : "lazy"}
             />
             <div>

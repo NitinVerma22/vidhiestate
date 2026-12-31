@@ -24,10 +24,17 @@ const revealTargets = [
   ".detail-gallery",
   ".overview-specs",
   ".footer-grid > div",
+  ".amenity-grid > div",
+  ".fact-strip > div",
+  ".plan-figure",
+  ".plan-side",
+  ".plan-table",
+  ".plan-location > *",
+  ".plan-preview-grid > *",
 ].join(", ");
 
 export function SiteMotion() {
-  const pathname = usePathname() ?? "/";
+  const pathname = usePathname();
   const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -60,7 +67,8 @@ export function SiteMotion() {
           preference.matches || element.getBoundingClientRect().top < window.innerHeight
             ? "visible"
             : "pending";
-        if (!preference.matches && element.dataset["motion"] === "pending") observer.observe(element);
+        if (!preference.matches && element.dataset["motion"] === "pending")
+          observer.observe(element);
       });
     }
 
@@ -70,11 +78,9 @@ export function SiteMotion() {
       const amount = height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0;
       progress.current?.style.setProperty("--scroll-progress", String(amount));
     }
-
     function scheduleProgress() {
       if (!frame) frame = window.requestAnimationFrame(updateProgress);
     }
-
     function showAll() {
       if (preference.matches) {
         observer.disconnect();
@@ -83,7 +89,6 @@ export function SiteMotion() {
         });
       }
     }
-
     function revealFocus(event: FocusEvent) {
       if (!(event.target instanceof HTMLElement)) return;
       const block = event.target.closest<HTMLElement>('[data-motion="pending"]');
@@ -92,7 +97,6 @@ export function SiteMotion() {
         observer.unobserve(block);
       }
     }
-
     registerBlocks();
     updateProgress();
     const changes = new MutationObserver(() => {
@@ -111,7 +115,6 @@ export function SiteMotion() {
     window.addEventListener("resize", scheduleProgress);
     document.addEventListener("focusin", revealFocus);
     preference.addEventListener("change", showAll);
-
     return () => {
       observer.disconnect();
       changes.disconnect();

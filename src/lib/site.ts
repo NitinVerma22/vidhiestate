@@ -1,110 +1,123 @@
 import type { Metadata } from "next";
+import layoutPlan from "@/assets/media/layout-plan.asset.json";
+import layoutPlanPdf from "@/assets/documents/layout-plan.pdf.asset.json";
+
+const hasExternalAssetsOrigin = Boolean(process.env.NEXT_PUBLIC_ASSETS_BASE_URL?.trim());
 
 export const photos = {
-  estate: "/images/vidhi-estate.webp",
-  villa: "/images/vidhi-villa.webp",
-  interior: "/images/vidhi-interior.webp",
-  residence: "/images/vidhi-residence.webp",
-  apartment: "/images/vidhi-apartment.webp",
-  commercial: "/images/vidhi-commercial.webp",
-  land: "/images/vidhi-land.webp",
-  architecture: "/images/vidhi-architecture.webp",
+  land: "/images/india-walkway.jpg",
+  gate: "/images/india-gate.jpg",
+  park: "/images/india-walkway.jpg",
+  avenue: "/images/india-avenue.jpg",
+  streetlights: "/images/india-playarea.jpg",
+  playarea: "/images/india-park.jpg",
+  walkway: "/images/india-walkway.jpg",
+  layoutPlan: hasExternalAssetsOrigin ? layoutPlan.url : "/images/vidhi-world-layout-plan.svg",
 };
 
-export const videos = {
-  journey: "/video/vidhi_property_journey.mp4",
-  journeyPoster: "/images/vidhi_property_journey_poster.webp",
+export const documents = {
+  layoutPlanPdf: hasExternalAssetsOrigin
+    ? layoutPlanPdf.url
+    : "/images/vidhi-world-layout-plan.svg",
 };
+
+// Presentation-only replacements keep the owner's stored listing media intact.
+export function listingPhoto(source: string) {
+  if (source.endsWith("/vidhi-entrance.jpg")) return photos.gate;
+  if (source.endsWith("/vidhi-park.jpg")) return photos.park;
+  if (source.endsWith("/vidhi-avenue.jpg")) return photos.avenue;
+  if (source.endsWith("/vidhi-streetlights.jpg")) return photos.streetlights;
+  if (source.endsWith("/vidhi-playarea.jpg")) return photos.playarea;
+  if (source.endsWith("/vidhi-walkway.jpg")) return photos.walkway;
+  if (source.endsWith("/vidhi-land.jpg")) return photos.land;
+  return source;
+}
 
 export const business = { phone: "", email: "", address: "", whatsapp: "", mapUrl: "" };
 
-export const categories = ["Residential", "Commercial", "Luxury Homes", "Plots & Land"];
+export const siteNavLinks = [
+  { to: "/", label: "Home" },
+  { to: "/properties", label: "Plots" },
+  { to: "/site-plan", label: "Site Plan" },
+  { to: "/about", label: "About Us" },
+  { to: "/services", label: "Services" },
+  { to: "/contact", label: "Contact" },
+] as const;
 
-export const propertyTypes = [
-  "Villa",
-  "Apartment",
-  "Independent House",
-  "Penthouse",
-  "Office",
-  "Retail",
-  "Plot",
-];
+export const categories = ["Residential Plots", "Commercial Plots"];
+
+export const blocks = ["Block A", "Block B", "Commercial"];
 
 export const services = [
   {
-    title: "Residential Property Consultation",
-    short: "A place to call your own.",
-    image: photos.residence,
-    description: "Explore homes that complement your lifestyle, priorities and aspirations.",
+    title: "Residential Plots",
+    short: "Land to build your own home.",
+    image: photos.park,
+    description:
+      "Choose from residential plots in Block A and Block B of Vidhi World, in sizes to suit different budgets and plans.",
     benefits: [
-      "Lifestyle-led property selection",
-      "Location and budget guidance",
-      "Clarity on your next steps",
+      "Plot sizes from compact to large",
+      "Wide internal roads and green areas",
+      "Help choosing the right plot",
     ],
   },
   {
-    title: "Commercial Property Solutions",
-    short: "Space for your next chapter.",
-    image: photos.commercial,
-    description: "Find the right setting for your business, from offices to retail spaces.",
+    title: "Commercial Plots",
+    short: "Space for your business.",
+    image: photos.streetlights,
+    description:
+      "Two commercial plots sit near the entrance of the project, for shops and business use.",
     benefits: [
-      "Business-focused space selection",
-      "Connectivity and location review",
-      "Support through the enquiry process",
+      "Located near the project entrance",
+      "On the 18 m main road",
+      "Guidance on suitable use",
     ],
   },
   {
-    title: "Property Buying Assistance",
-    short: "Move forward with confidence.",
-    image: photos.interior,
-    description: "Navigate your purchase with thoughtful guidance at every stage.",
+    title: "Site Visits",
+    short: "See it before you decide.",
+    image: photos.gate,
+    description:
+      "Walk the layout with us, see the roads and green areas, and stand on the plot you are considering.",
     benefits: [
-      "Personalised property shortlists",
-      "Documentation coordination",
-      "Transaction guidance",
+      "Visits at a time that suits you",
+      "The layout explained on site",
+      "Answers to your questions",
     ],
   },
   {
-    title: "Property Selling Assistance",
-    short: "Give your property its moment.",
-    image: photos.estate,
-    description: "Present your property thoughtfully and connect with interested buyers.",
-    benefits: [
-      "Property presentation advice",
-      "Buyer enquiry coordination",
-      "Support through negotiations",
-    ],
+    title: "Plot Selection Guidance",
+    short: "The right plot for your plan.",
+    image: photos.walkway,
+    description:
+      "Tell us your budget and what you want to build. We help you compare sizes, blocks and positions on the site plan.",
+    benefits: ["Sizes compared side by side", "Clear rate and total cost", "No pressure to decide"],
+  },
+  {
+    title: "Documentation Guidance",
+    short: "Clarity on the paperwork.",
+    image: photos.land,
+    description:
+      "We explain the steps from booking to registry in plain words, so you know what to expect.",
+    benefits: ["Booking steps explained", "Registry process guidance", "Clear, written details"],
   },
   {
     title: "Investment Consultation",
-    short: "See the bigger picture.",
-    image: photos.architecture,
+    short: "Think long term.",
+    image: photos.avenue,
     description:
-      "Consider property opportunities in the context of your goals and risk preferences.",
+      "Considering a plot as an investment? We talk through location, size and your goals with you.",
     benefits: [
-      "Goal-focused consultation",
-      "Location and property comparisons",
+      "Goal-focused conversation",
+      "Location and size comparisons",
       "No guaranteed returns or forecasts",
-    ],
-  },
-  {
-    title: "Land & Plot Consultation",
-    short: "Room for possibility.",
-    image: photos.land,
-    description:
-      "Explore land and plot options with attention to access, intended use and documentation.",
-    benefits: [
-      "Plot selection guidance",
-      "Access and suitability review",
-      "Due-diligence coordination",
     ],
   },
 ];
 
 export function buildMetadata(title: string, description: string, image?: string): Metadata {
   const fullTitle = `${title} | Vidhi Real Estate`;
-  const hasHttpsImage = Boolean(image?.startsWith("https://"));
-
+  const hasAbsoluteImage = Boolean(image?.startsWith("https://"));
   return {
     title: fullTitle,
     description,
@@ -112,13 +125,13 @@ export function buildMetadata(title: string, description: string, image?: string
       title: fullTitle,
       description,
       type: "website",
-      ...(hasHttpsImage && image ? { images: [{ url: image }] } : {}),
+      ...(hasAbsoluteImage && image ? { images: [{ url: image }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      ...(hasHttpsImage && image ? { images: [image] } : {}),
+      ...(hasAbsoluteImage && image ? { images: [image] } : {}),
     },
   };
 }

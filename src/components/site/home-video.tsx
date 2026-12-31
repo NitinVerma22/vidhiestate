@@ -2,21 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { useHydrated } from "@/hooks/use-hydrated";
 
 export function HeroVideo({ src, poster }: { src: string; poster: string }) {
   const video = useRef<HTMLVideoElement>(null);
-  const ready = useHydrated();
+  const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    setReady(true);
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     function syncMotion() {
       if (preference.matches) {
         video.current?.pause();
       } else {
-        video.current?.play()?.catch(() => setPlaying(false));
+        video.current?.play().catch(() => setPlaying(false));
       }
     }
     syncMotion();

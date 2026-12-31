@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-export function PageError({ reset }: { error?: Error & { digest?: string }; reset: () => void }) {
+export function PageError({ reset }: { reset: () => void }) {
   const router = useRouter();
   return (
     <div className="container loading">
       <h2>This page couldn’t be loaded.</h2>
-      <p>Please try again, or return to our property collection.</p>
+      <p>Please try again, or return to our plots.</p>
       <button
-        type="button"
         className="button"
         onClick={() => {
           router.refresh();
@@ -20,7 +19,7 @@ export function PageError({ reset }: { error?: Error & { digest?: string }; rese
         Try again
       </button>
       <Link href="/properties" className="text-link">
-        Explore Properties
+        Explore Plots
       </Link>
     </div>
   );

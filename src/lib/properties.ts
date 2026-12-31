@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { sampleProperties } from "@/data/properties";
-import type { Property } from "./property-schema";
+import { properties } from "@/data/properties";
+import { type Property } from "./property-schema";
 
 export { propertySchema, type Property } from "./property-schema";
 
@@ -17,42 +17,16 @@ export const searchSchema = z.object({
 export type Filters = z.infer<typeof searchSchema>;
 
 export function getAllProperties(): Property[] {
-  return sampleProperties;
+  return properties;
 }
 
 export function getPropertyBySlug(slug: string): Property | undefined {
-  return sampleProperties.find((p) => p.slug === slug);
+  return properties.find((p) => p.slug === slug);
 }
 
-function parseOptionalNumber(raw: string | null): number | undefined {
-  if (!raw) return undefined;
-  const parsed = Number(raw);
-  return Number.isFinite(parsed) ? parsed : undefined;
-}
-
-export function parseFiltersFromSearchParams(params: URLSearchParams): Filters {
-  const q = params.get("q") || undefined;
-  const category = params.get("category") || undefined;
-  const type = params.get("type") || undefined;
-  const min = parseOptionalNumber(params.get("min"));
-  const max = parseOptionalNumber(params.get("max"));
-  const beds = parseOptionalNumber(params.get("beds"));
-  const sort = params.get("sort") || undefined;
-
-  return {
-    ...(q !== undefined ? { q } : {}),
-    ...(category !== undefined ? { category } : {}),
-    ...(type !== undefined ? { type } : {}),
-    ...(min !== undefined ? { min } : {}),
-    ...(max !== undefined ? { max } : {}),
-    ...(beds !== undefined ? { beds } : {}),
-    ...(sort !== undefined ? { sort } : {}),
-  };
-}
-
-export function filterProperties(properties: Property[], f: Filters): Property[] {
+export function filterProperties(items: Property[], f: Filters) {
   const q = (f.q ?? "").trim().toLowerCase();
-  return properties
+  return items
     .filter(
       (p) =>
         (!q || `${p.title} ${p.location}`.toLowerCase().includes(q)) &&

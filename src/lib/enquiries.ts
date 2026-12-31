@@ -15,5 +15,40 @@ export const enquirySchema = z.object({
   trap: z.string().max(200).default(""),
 });
 
-export type EnquiryInput = z.input<typeof enquirySchema>;
-export type EnquiryData = z.infer<typeof enquirySchema>;
+export type EnquiryInput = z.infer<typeof enquirySchema>;
+
+export async function submitFrontendEnquiry(data: EnquiryInput): Promise<{
+  ok: boolean;
+  message: string;
+}> {
+  if (data.trap) {
+    return { ok: true, message: "Thank you. Your enquiry has been received." };
+  }
+
+  const endpoint = process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT?.trim();
+  if (endpoint) {
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: data.name,
+          phone: data.phone,
+          email: data.email,
+          interest: data.interest,
+          budget: data.budget,
+          message: data.message,
+          property_slug: data.property_slug ?? null,
+          submitted_at: new Date().toISOString(),
+        }),
+      });
+      if (!response.ok) {
+        return { ok: false, message: "Your enquiry could not be saved. Please try again." };
+      }
+    } catch {
+      return { ok: false, message: "Your enquiry could not be saved. Please try again." };
+    }
+  }
+
+  return { ok: true, message: "Thank you. Your enquiry has been received." };
+}

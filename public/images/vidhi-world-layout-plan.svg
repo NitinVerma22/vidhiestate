@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1204" width="880" height="1204">
+  <rect width="880" height="1204" fill="#F9F7F2" />
+  <rect x="28" y="28" width="824" height="1148" fill="none" stroke="#183B32" stroke-width="2" />
+  <rect x="42" y="42" width="796" height="1120" fill="none" stroke="#B89B65" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="68" y="96" font-family="Georgia, serif" font-size="34" fill="#183B32" letter-spacing="2">VIDHI WORLD</text>
+  <text x="68" y="124" font-family="Arial, sans-serif" font-size="12" fill="#B89B65" letter-spacing="3">INDICATIVE LAYOUT SCHEMATIC · LUCKNOW</text>
+  <text x="812" y="96" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#5A6660">TOTAL AREA: 27,137.33 SQ M</text>
+  <text x="812" y="118" text-anchor="end" font-family="Arial, sans-serif" font-size="11" fill="#5A6660">98 RESIDENTIAL + 2 COMMERCIAL PLOTS</text>
+  <line x1="68" y1="146" x2="812" y2="146" stroke="#DDD8CC" stroke-width="1.5" />
+
+  <!-- Boundary Wall Frame -->
+  <rect x="68" y="176" width="744" height="720" fill="#F1EFE7" stroke="#183B32" stroke-width="2" stroke-dasharray="8 4" />
+  <text x="440" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#183B32" letter-spacing="2">PERIMETER BOUNDARY WALL · GATED COMMUNITY</text>
+
+  <!-- Green Park Top -->
+  <rect x="92" y="218" width="696" height="86" fill="#DCE8DF" stroke="#183B32" stroke-width="1.2" />
+  <text x="440" y="256" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#183B32">Central Green &amp; Landscaped Parks (15.04% · 4,059.30 sq m)</text>
+  <text x="440" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#465950">Children’s Play Area · Walking Paths · Tree Plantation · Rainwater Harvesting</text>
+
+  <!-- 18m Main Road -->
+  <rect x="406" y="324" width="68" height="552" fill="#E3E0D6" stroke="#9E9A8E" stroke-width="1" />
+  <line x1="440" y1="336" x2="440" y2="864" stroke="#B89B65" stroke-width="1.5" stroke-dasharray="10 8" />
+  <text x="440" y="595" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#183B32" transform="rotate(-90 440 595)" letter-spacing="3">18 M MAIN ENTRY ROAD</text>
+
+  <!-- Block A (Left) -->
+  <rect x="92" y="324" width="294" height="390" fill="#FFFFFF" stroke="#183B32" stroke-width="1.5" />
+  <text x="239" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#183B32">BLOCK A</text>
+  <text x="239" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#B89B65" letter-spacing="2">62 RESIDENTIAL PLOTS</text>
+  <g stroke="#DDD8CC" stroke-width="1" fill="#F9F7F2">
+    <rect x="114" y="408" width="110" height="44" />
+    <rect x="254" y="408" width="110" height="44" />
+    <rect x="114" y="464" width="110" height="44" />
+    <rect x="254" y="464" width="110" height="44" />
+    <rect x="114" y="534" width="110" height="44" />
+    <rect x="254" y="534" width="110" height="44" />
+    <rect x="114" y="590" width="110" height="44" />
+    <rect x="254" y="590" width="110" height="44" />
+  </g>
+  <text x="239" y="523" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5A6660" letter-spacing="2">9 M INTERNAL ROAD</text>
+  <text x="239" y="668" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3B4741">Plots A-1 to A-61 (incl. A-7A)</text>
+  <text x="239" y="688" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5A6660">82.2 sq m to 434.0 sq m</text>
+
+  <!-- Block B (Right) -->
+  <rect x="494" y="324" width="294" height="390" fill="#FFFFFF" stroke="#183B32" stroke-width="1.5" />
+  <text x="641" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#183B32">BLOCK B</text>
+  <text x="641" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#B89B65" letter-spacing="2">36 RESIDENTIAL PLOTS</text>
+  <g stroke="#DDD8CC" stroke-width="1" fill="#F9F7F2">
+    <rect x="516" y="408" width="110" height="44" />
+    <rect x="656" y="408" width="110" height="44" />
+    <rect x="516" y="464" width="110" height="44" />
+    <rect x="656" y="464" width="110" height="44" />
+    <rect x="516" y="534" width="110" height="44" />
+    <rect x="656" y="534" width="110" height="44" />
+    <rect x="516" y="590" width="110" height="44" />
+    <rect x="656" y="590" width="110" height="44" />
+  </g>
+  <text x="641" y="523" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5A6660" letter-spacing="2">9 M INTERNAL ROAD</text>
+  <text x="641" y="668" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#3B4741">Plots B-1 to B-36</text>
+  <text x="641" y="688" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#5A6660">96.0 sq m to 280.8 sq m</text>
+
+  <!-- Commercial Plots CP-1 & CP-2 -->
+  <rect x="92" y="734" width="294" height="142" fill="#FFFDF8" stroke="#B89B65" stroke-width="1.8" />
+  <text x="239" y="786" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#183B32">COMMERCIAL CP-1</text>
+  <text x="239" y="814" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5A6660">1,846.0 sq m (Approx. 19,870 sq. ft.)</text>
+  <text x="239" y="838" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#B89B65" letter-spacing="1.5">ENTRANCE FRONTAGE</text>
+
+  <rect x="494" y="734" width="294" height="142" fill="#FFFDF8" stroke="#B89B65" stroke-width="1.8" />
+  <text x="641" y="786" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#183B32">COMMERCIAL CP-2</text>
+  <text x="641" y="814" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#5A6660">696.0 sq m · 24.0 × 29.0 m</text>
+  <text x="641" y="838" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#B89B65" letter-spacing="1.5">ENTRANCE FRONTAGE</text>
+
+  <!-- Gate & Main Approach Road -->
+  <rect x="372" y="886" width="136" height="32" fill="#183B32" />
+  <text x="440" y="907" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#F9F7F2" letter-spacing="2">GATED ENTRANCE</text>
+  <rect x="68" y="930" width="744" height="38" fill="#E3E0D6" />
+  <text x="440" y="953" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#183B32" letter-spacing="2">APPROACH TOWARDS LUCKNOW–SULTANPUR ROAD (APPROX. 3 KM)</text>
+
+  <!-- Area Statement Footer Box -->
+  <rect x="68" y="992" width="744" height="136" fill="#FFFFFF" stroke="#DDD8CC" stroke-width="1.2" />
+  <text x="92" y="1024" font-family="Georgia, serif" font-size="18" fill="#183B32">Area Statement Overview</text>
+  <text x="92" y="1054" font-family="Arial, sans-serif" font-size="12" fill="#465950">Total Land Area: 27,137.33 sq m</text>
+  <text x="92" y="1078" font-family="Arial, sans-serif" font-size="12" fill="#465950">Plotted Residential Area: 12,362.50 sq m (45.81%)</text>
+  <text x="92" y="1102" font-family="Arial, sans-serif" font-size="12" fill="#465950">Road Area: 8,024.20 sq m (29.73%)</text>
+  <text x="460" y="1054" font-family="Arial, sans-serif" font-size="12" fill="#465950">Green &amp; Park Area: 4,059.30 sq m (15.04%)</text>
+  <text x="460" y="1078" font-family="Arial, sans-serif" font-size="12" fill="#465950">Commercial Area: 2,542.00 sq m (9.42%)</text>
+  <text x="460" y="1102" font-family="Arial, sans-serif" font-size="11" fill="#B89B65">Configure NEXT_PUBLIC_ASSETS_BASE_URL for original CAD/PDF</text>
+</svg>

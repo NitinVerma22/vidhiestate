@@ -1,10 +1,9 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const rootDir = fileURLToPath(new URL(".", import.meta.url));
-const srcDir = fileURLToPath(new URL("./src", import.meta.url));
-const setupFile = fileURLToPath(new URL("./src/test/setup.ts", import.meta.url));
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   root: rootDir,
@@ -12,10 +11,10 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
-    setupFiles: [setupFile],
+    setupFiles: [path.resolve(rootDir, "src/test/setup.ts")],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
   resolve: {
-    alias: { "@": srcDir },
+    alias: { "@": path.resolve(rootDir, "src") },
   },
 });
